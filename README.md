@@ -6,8 +6,7 @@ deterministic components that remain testable without a live model or external s
 
 ## Status
 
-Milestone 3 (sequential and conditional workflow execution) is complete. Parallel execution, tools, workers, evaluation,
-and the LangGraph application are scheduled for later milestones.
+Milestone 4 (bounded parallel execution) is complete. LangGraph orchestration is now active; tools, workers, and evaluation remain scheduled for later milestones.
 
 ## Goals
 
@@ -114,7 +113,7 @@ There is no user-facing application entry point yet. The deterministic planner c
 - [Domain model](docs/design/domain-model.md)
 - [Application contracts](docs/design/application-contracts.md)
 - [Task planning](docs/design/task-planning.md)
-- [Workflow execution](docs/design/workflow-execution.md)`r`n- [Parallel execution](docs/design/parallel-execution.md)`r`n- [LLM integration plan](docs/design/llm-integration.md)
+- [Workflow execution](docs/design/workflow-execution.md)`r`n- [Parallel execution](docs/design/parallel-execution.md)`r`n- [LangGraph workflow](docs/architecture/langgraph-workflow.md)`r`n- [LLM integration plan](docs/design/llm-integration.md)
 - [LLM integration plan](docs/design/llm-integration.md)
 - [Milestone 0](docs/milestones/milestone-00.md)
 - [Milestone 1](docs/milestones/milestone-01.md)
@@ -138,5 +137,6 @@ There is no user-facing application entry point yet. The deterministic planner c
 
 The repository currently contains deterministic planning and sequential workflow execution. Parallel execution, tool
 calling, specialized workers, evaluation, LangGraph graph integration, and real LLM provider adapters remain scheduled milestones.
+
 
 

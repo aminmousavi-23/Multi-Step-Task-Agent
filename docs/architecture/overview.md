@@ -16,7 +16,7 @@ flowchart TD
     Infra --> Domain
 ```
 
-The graph and infrastructure layers are outer adapters. The domain layer remains independent of LangGraph, model vendors, and external services.
+The graph and infrastructure layers are outer adapters. The domain layer remains independent of LangGraph, model vendors, and external services. The active graph composes planning and bounded execution through explicit LangGraph nodes and conditional routing.
 
 ## Current implementation
 

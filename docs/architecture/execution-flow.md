@@ -1,13 +1,13 @@
 ﻿# Execution flow
 
-Milestone 3 implements a bounded sequential workflow. The lifecycle is:
+The active LangGraph workflow implements bounded planning and execution. The lifecycle is:
 
-1. Accept a validated `Plan`.
-2. Find tasks whose dependencies have completed.
-3. Execute one ready task through `TaskExecutor`.
-4. Route failed prerequisites to `blocked` results.
-5. Continue independent tasks or stop according to `FailurePolicy`.
-6. Stop when all tasks finish or an execution limit/deadlock is reached.
+1. Accept a business goal in graph state.
+2. Run the `plan` node through `PlanGenerator`.
+3. Route planning errors to the terminal state.
+4. Run the `execute` node through bounded sequential or parallel execution.
+5. Route execution errors to the terminal state.
+6. Return results, step count, completion state, and any error.
 
 This sequence is documented as a target lifecycle only until the corresponding milestones implement it.
 

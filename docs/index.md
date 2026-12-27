@@ -8,6 +8,7 @@ This documentation describes the implemented system as it evolves. Each mileston
 - [Components](architecture/components.md)
 - [Execution flow](architecture/execution-flow.md)
 - [State management](architecture/state-management.md)
+- [LangGraph workflow](architecture/langgraph-workflow.md)
 - [ADR-0001: Project architecture](architecture/decisions/ADR-0001-project-architecture.md)
 
 ## Design
