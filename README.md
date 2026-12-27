@@ -1,4 +1,20 @@
-﻿# Multi-Step Task Agent
+﻿<div align="center">
+
+# Multi-Step Task Agent
+
+**Give it a goal. Get a structured, executable plan.**
+
+![Python](https://img.shields.io/badge/Python-3.14%2B-3776AB?logo=python&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1.x-7c3aed)
+![Pydantic](https://img.shields.io/badge/Pydantic-2.x-E92063?logo=pydantic&logoColor=white)
+![uv](https://img.shields.io/badge/uv-0.4%2B-DE5FE9?logo=uv&logoColor=white)
+![pytest](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)
+
+</div>
+
+A production-minded internal business assistant that turns a high-level goal into a structured, executable plan. The project is being built incrementally with LangGraph as the orchestration runtime, Pydantic for boundary validation, and deterministic components that remain testable without a live model or external service.
+
+# Multi-Step Task Agent
 
 A production-minded internal business assistant that turns a high-level goal into a structured, executable plan. The
 project is being built incrementally with LangGraph as the orchestration runtime, Pydantic for boundary validation, and
