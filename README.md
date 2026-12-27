@@ -1,10 +1,13 @@
 ﻿# Multi-Step Task Agent
 
-A production-minded internal business assistant that turns a high-level goal into a structured, executable plan. The project is being built incrementally with LangGraph as the orchestration runtime, Pydantic for boundary validation, and deterministic components that remain testable without a live model or external service.
+A production-minded internal business assistant that turns a high-level goal into a structured, executable plan. The
+project is being built incrementally with LangGraph as the orchestration runtime, Pydantic for boundary validation, and
+deterministic components that remain testable without a live model or external service.
 
 ## Status
 
-Milestone 2 (task decomposition and planning) is complete. Workflow execution, tools, workers, evaluation, and the LangGraph application are scheduled for later milestones.
+Milestone 3 (sequential and conditional workflow execution) is complete. Parallel execution, tools, workers, evaluation,
+and the LangGraph application are scheduled for later milestones.
 
 ## Goals
 
@@ -43,7 +46,8 @@ src/multi_step_task_agent/
 └── graph/           # LangGraph state, nodes, and edges
 ```
 
-The dependency direction is inward: graph and infrastructure code depend on application contracts and domain models. Domain code does not depend on LangGraph or a model provider.
+The dependency direction is inward: graph and infrastructure code depend on application contracts and domain models.
+Domain code does not depend on LangGraph or a model provider.
 
 ## Project structure
 
@@ -59,7 +63,8 @@ The dependency direction is inward: graph and infrastructure code depend on appl
 │   │   └── models.py
 │   └── application/
 │       ├── contracts.py
-│       └── planning.py
+│       ├── planning.py
+│       └── execution.py
 ├── tests/
 │   ├── __init__.py
 │   └── test_foundation.py
@@ -86,7 +91,8 @@ This creates or updates the project environment and installs the locked dependen
 
 ## Configuration
 
-Milestone 0 has no required environment variables. Logging is configured in code and defaults to the `INFO` level. Later milestones will document model-provider configuration only when it is implemented.
+Milestone 0 has no required environment variables. Logging is configured in code and defaults to the `INFO` level. Later
+milestones will document model-provider configuration only when it is implemented.
 
 ## Running tests
 
@@ -96,7 +102,8 @@ uv run pytest
 
 ## Running the application
 
-There is no user-facing application entry point yet. The deterministic planner can be exercised from Python through `DeterministicPlanGenerator`; the executable workflow will be introduced in a later milestone.
+There is no user-facing application entry point yet. The deterministic planner can be exercised from Python through
+`DeterministicPlanGenerator`; the executable workflow will be introduced in a later milestone.
 
 ## Documentation
 
@@ -107,9 +114,11 @@ There is no user-facing application entry point yet. The deterministic planner c
 - [Domain model](docs/design/domain-model.md)
 - [Application contracts](docs/design/application-contracts.md)
 - [Task planning](docs/design/task-planning.md)
+- [Workflow execution](docs/design/workflow-execution.md)
 - [Milestone 0](docs/milestones/milestone-00.md)
 - [Milestone 1](docs/milestones/milestone-01.md)
 - [Milestone 2](docs/milestones/milestone-02.md)
+- [Milestone 3](docs/milestones/milestone-03.md)
 
 ## Roadmap
 
@@ -126,5 +135,6 @@ There is no user-facing application entry point yet. The deterministic planner c
 
 ## Known limitations
 
-The repository currently contains no planning or execution behavior. Those capabilities will be added one milestone at a time, with documentation and deterministic tests updated alongside the implementation.
+The repository currently contains deterministic planning and sequential workflow execution. Parallel execution, tool
+calling, specialized workers, evaluation, and LangGraph graph integration remain scheduled milestones.
 

@@ -15,6 +15,7 @@ This documentation describes the implemented system as it evolves. Each mileston
 - [Domain model](design/domain-model.md)
 - [Application contracts](design/application-contracts.md)
 - [Task planning](design/task-planning.md)
+- [Workflow execution](design/workflow-execution.md)
 
 ## Development
 
@@ -34,4 +35,5 @@ This documentation describes the implemented system as it evolves. Each mileston
 - [Milestone 0: Project foundation](milestones/milestone-00.md)
 - [Milestone 1: Domain models and application contracts](milestones/milestone-01.md)
 - [Milestone 2: Task decomposition and planning engine](milestones/milestone-02.md)
+- [Milestone 3: Sequential and conditional workflow execution](milestones/milestone-03.md)
 

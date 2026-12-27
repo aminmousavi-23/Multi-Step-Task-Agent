@@ -1,12 +1,13 @@
 ﻿# Execution flow
 
-There is no executable task workflow in Milestone 0. The expected future lifecycle is:
+Milestone 3 implements a bounded sequential workflow. The lifecycle is:
 
-1. Accept a business goal.
-2. Validate and decompose it into tasks.
-3. Resolve dependencies.
-4. Execute eligible tasks through bounded workflow nodes.
-5. Evaluate results and aggregate a report.
+1. Accept a validated `Plan`.
+2. Find tasks whose dependencies have completed.
+3. Execute one ready task through `TaskExecutor`.
+4. Route failed prerequisites to `blocked` results.
+5. Continue independent tasks or stop according to `FailurePolicy`.
+6. Stop when all tasks finish or an execution limit/deadlock is reached.
 
 This sequence is documented as a target lifecycle only until the corresponding milestones implement it.
 
