@@ -1,4 +1,4 @@
-# Milestone 1: Domain models and application contracts
+﻿# Milestone 1: Domain models and application contracts
 
 ## Objective
 
@@ -39,3 +39,4 @@ Cycle detection and task decomposition rules are deferred to Milestone 2. No con
 ## Recommended next milestone
 
 Milestone 2: implement dependency-aware task decomposition and plan validation.
+

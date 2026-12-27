@@ -1,4 +1,4 @@
-# Application contracts
+﻿# Application contracts
 
 The application layer defines provider-agnostic protocols so domain behavior does not depend on a model vendor or a concrete worker implementation.
 
@@ -8,3 +8,4 @@ The application layer defines provider-agnostic protocols so domain behavior doe
 - `Worker` is the extension point for specialized workers introduced by the orchestration milestones.
 
 Protocols describe ownership boundaries. They do not perform orchestration, manage retries, or execute tools. Those responsibilities belong to later application and graph components.
+

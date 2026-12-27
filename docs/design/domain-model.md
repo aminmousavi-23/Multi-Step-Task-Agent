@@ -1,4 +1,4 @@
-# Domain model
+﻿# Domain model
 
 Milestone 1 introduces the first validated business objects:
 
@@ -17,3 +17,4 @@ All models reject unknown fields, strip surrounding whitespace from strings, and
 - A finish timestamp cannot precede its start timestamp.
 
 These rules keep invalid state from crossing application boundaries.
+

@@ -21,3 +21,4 @@ The graph and infrastructure layers are outer adapters. The domain layer remains
 ## Current implementation
 
 The package currently exposes a version and a small logging boundary. No business workflow has been implemented yet. This document will be expanded as each milestone adds real components.
+

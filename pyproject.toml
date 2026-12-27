@@ -3,12 +3,13 @@ name = "multi-step-task-agent"
 version = "0.1.0"
 description = "A production-minded, provider-agnostic business task planning and orchestration agent."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 license = { text = "MIT" }
 authors = [
   { name = "Multi-Step Task Agent Contributors" }
 ]
 dependencies = [
+  "graphlib>=0.9.5",
   "langgraph>=1.0,<2.0",
   "pydantic>=2.0,<3.0",
 ]
@@ -32,7 +33,8 @@ pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
+

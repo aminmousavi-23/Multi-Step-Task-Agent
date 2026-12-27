@@ -6,7 +6,7 @@ Establish an installable Python project with a maintainable structure, dependenc
 
 ## Scope and implemented features
 
-- Created `pyproject.toml` with Python 3.12+, LangGraph 1.x, Pydantic 2.x, and pytest development dependencies.
+- Created `pyproject.toml` with Python 3.14+, LangGraph 1.x, Pydantic 2.x, and pytest development dependencies.
 - Added `uv`-managed dependency locking.
 - Created the `src/multi_step_task_agent` package.
 - Added a small logging configuration boundary.
@@ -40,3 +40,4 @@ No domain models, planning engine, workflow nodes, tools, workers, or user-facin
 ## Recommended next milestone
 
 Milestone 1: define domain models and application contracts.
+

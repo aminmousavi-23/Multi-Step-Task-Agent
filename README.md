@@ -4,7 +4,7 @@ A production-minded internal business assistant that turns a high-level goal int
 
 ## Status
 
-Milestone 1 (domain models and application contracts) is complete. Planning, execution, tools, workers, evaluation, and the LangGraph application are scheduled for later milestones.
+Milestone 2 (task decomposition and planning) is complete. Workflow execution, tools, workers, evaluation, and the LangGraph application are scheduled for later milestones.
 
 ## Goals
 
@@ -22,7 +22,7 @@ Milestone 1 (domain models and application contracts) is complete. Planning, exe
 
 ## Technology stack
 
-- Python 3.12+
+- Python 3.14+
 - LangGraph 1.x for workflow orchestration
 - Pydantic 2.x for validation
 - `uv` for dependency management and lockfiles
@@ -58,7 +58,8 @@ The dependency direction is inward: graph and infrastructure code depend on appl
 │   ├── domain/
 │   │   └── models.py
 │   └── application/
-│       └── contracts.py
+│       ├── contracts.py
+│       └── planning.py
 ├── tests/
 │   ├── __init__.py
 │   └── test_foundation.py
@@ -72,7 +73,7 @@ The dependency direction is inward: graph and infrastructure code depend on appl
 
 ## Prerequisites
 
-- Python 3.12 or newer
+- Python 3.14 or newer
 - `uv` 0.4 or newer
 
 ## Installation
@@ -95,7 +96,7 @@ uv run pytest
 
 ## Running the application
 
-There is no user-facing application entry point yet. Milestone 0 provides the installable package and test foundation; the first executable workflow will be introduced in a later milestone.
+There is no user-facing application entry point yet. The deterministic planner can be exercised from Python through `DeterministicPlanGenerator`; the executable workflow will be introduced in a later milestone.
 
 ## Documentation
 
@@ -105,8 +106,10 @@ There is no user-facing application entry point yet. Milestone 0 provides the in
 - [Testing](docs/development/testing.md)
 - [Domain model](docs/design/domain-model.md)
 - [Application contracts](docs/design/application-contracts.md)
+- [Task planning](docs/design/task-planning.md)
 - [Milestone 0](docs/milestones/milestone-00.md)
 - [Milestone 1](docs/milestones/milestone-01.md)
+- [Milestone 2](docs/milestones/milestone-02.md)
 
 ## Roadmap
 
@@ -124,3 +127,4 @@ There is no user-facing application entry point yet. Milestone 0 provides the in
 ## Known limitations
 
 The repository currently contains no planning or execution behavior. Those capabilities will be added one milestone at a time, with documentation and deterministic tests updated alongside the implementation.
+

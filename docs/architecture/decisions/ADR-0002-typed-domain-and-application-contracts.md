@@ -1,4 +1,4 @@
-# ADR-0002: Typed domain models and application protocols
+﻿# ADR-0002: Typed domain models and application protocols
 
 - Status: Accepted
 - Date: 2026-12-27
@@ -33,3 +33,4 @@ Pydantic adds a runtime dependency and explicit schema code. The benefit is reli
 
 - [Pydantic documentation](https://docs.pydantic.dev/)
 - [Python typing protocols](https://docs.python.org/3/library/typing.html#typing.Protocol)
+

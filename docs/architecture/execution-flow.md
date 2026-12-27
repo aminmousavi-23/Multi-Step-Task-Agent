@@ -9,3 +9,4 @@ There is no executable task workflow in Milestone 0. The expected future lifecyc
 5. Evaluate results and aggregate a report.
 
 This sequence is documented as a target lifecycle only until the corresponding milestones implement it.
+
