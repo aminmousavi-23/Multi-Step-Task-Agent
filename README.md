@@ -12,10 +12,6 @@
 
 </div>
 
-A production-minded internal business assistant that turns a high-level goal into a structured, executable plan. The project is being built incrementally with LangGraph as the orchestration runtime, Pydantic for boundary validation, and deterministic components that remain testable without a live model or external service.
-
-# Multi-Step Task Agent
-
 A production-minded internal business assistant that turns a high-level goal into a structured, executable plan. The
 project is being built incrementally with LangGraph as the orchestration runtime, Pydantic for boundary validation, and
 deterministic components that remain testable without a live model or external service.
