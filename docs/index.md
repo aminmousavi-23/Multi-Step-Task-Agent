@@ -1,0 +1,28 @@
+﻿# Documentation index
+
+This documentation describes the implemented system as it evolves. Each milestone updates the documents that are affected by its code and design decisions.
+
+## Architecture
+
+- [Overview](architecture/overview.md)
+- [Components](architecture/components.md)
+- [Execution flow](architecture/execution-flow.md)
+- [State management](architecture/state-management.md)
+- [ADR-0001: Project architecture](architecture/decisions/ADR-0001-project-architecture.md)
+
+## Development
+
+- [Setup](development/setup.md)
+- [Testing](development/testing.md)
+- [Configuration](development/configuration.md)
+- [Coding standards](development/coding-standards.md)
+
+## Operations
+
+- [Logging](operations/logging.md)
+- [Limits and budgets](operations/limits-and-budgets.md)
+- [Troubleshooting](operations/troubleshooting.md)
+
+## Milestones
+
+- [Milestone 0: Project foundation](milestones/milestone-00.md)
