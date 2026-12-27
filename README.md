@@ -4,7 +4,7 @@ A production-minded internal business assistant that turns a high-level goal int
 
 ## Status
 
-Milestone 0 (project foundation) is complete. Domain models, planning, execution, tools, workers, evaluation, and the LangGraph application are scheduled for later milestones.
+Milestone 1 (domain models and application contracts) is complete. Planning, execution, tools, workers, evaluation, and the LangGraph application are scheduled for later milestones.
 
 ## Goals
 
@@ -54,7 +54,11 @@ The dependency direction is inward: graph and infrastructure code depend on appl
 ├── uv.lock
 ├── src/multi_step_task_agent/
 │   ├── __init__.py
-│   └── logging.py
+│   ├── logging.py
+│   ├── domain/
+│   │   └── models.py
+│   └── application/
+│       └── contracts.py
 ├── tests/
 │   ├── __init__.py
 │   └── test_foundation.py
@@ -99,7 +103,10 @@ There is no user-facing application entry point yet. Milestone 0 provides the in
 - [Architecture overview](docs/architecture/overview.md)
 - [Development setup](docs/development/setup.md)
 - [Testing](docs/development/testing.md)
+- [Domain model](docs/design/domain-model.md)
+- [Application contracts](docs/design/application-contracts.md)
 - [Milestone 0](docs/milestones/milestone-00.md)
+- [Milestone 1](docs/milestones/milestone-01.md)
 
 ## Roadmap
 

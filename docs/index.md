@@ -10,6 +10,11 @@ This documentation describes the implemented system as it evolves. Each mileston
 - [State management](architecture/state-management.md)
 - [ADR-0001: Project architecture](architecture/decisions/ADR-0001-project-architecture.md)
 
+## Design
+
+- [Domain model](design/domain-model.md)
+- [Application contracts](design/application-contracts.md)
+
 ## Development
 
 - [Setup](development/setup.md)
