@@ -21,6 +21,8 @@ Tests cover dependency ordering, independent task continuation, stop-on-failure 
 
 Execution is sequential even when multiple tasks are ready. Parallel fan-out and fan-in are deferred to Milestone 4. LangGraph graph construction is deferred to Milestone 8.
 
+Real LLM integration is also deferred. Future provider adapters will implement application-level contracts without coupling domain or workflow code to OpenAI or Ollama.
+
 ## Recommended next milestone
 
 Milestone 4: execute independent tasks concurrently with bounded concurrency.

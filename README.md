@@ -114,7 +114,8 @@ There is no user-facing application entry point yet. The deterministic planner c
 - [Domain model](docs/design/domain-model.md)
 - [Application contracts](docs/design/application-contracts.md)
 - [Task planning](docs/design/task-planning.md)
-- [Workflow execution](docs/design/workflow-execution.md)
+- [Workflow execution](docs/design/workflow-execution.md)`r`n- [Parallel execution](docs/design/parallel-execution.md)`r`n- [LLM integration plan](docs/design/llm-integration.md)
+- [LLM integration plan](docs/design/llm-integration.md)
 - [Milestone 0](docs/milestones/milestone-00.md)
 - [Milestone 1](docs/milestones/milestone-01.md)
 - [Milestone 2](docs/milestones/milestone-02.md)
@@ -127,7 +128,7 @@ There is no user-facing application entry point yet. The deterministic planner c
 3. Task decomposition and planning
 4. Sequential and conditional execution
 5. Parallel execution
-6. ReAct agent and deterministic tools
+6. ReAct agent, deterministic tools, and real LLM provider adapters
 7. Orchestrator-workers and bounded replanning
 8. Evaluation, reflection, and uncertainty
 9. Complete LangGraph integration
@@ -136,5 +137,6 @@ There is no user-facing application entry point yet. The deterministic planner c
 ## Known limitations
 
 The repository currently contains deterministic planning and sequential workflow execution. Parallel execution, tool
-calling, specialized workers, evaluation, and LangGraph graph integration remain scheduled milestones.
+calling, specialized workers, evaluation, LangGraph graph integration, and real LLM provider adapters remain scheduled milestones.
+
 

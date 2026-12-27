@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Mapping
 from enum import StrEnum
 
@@ -29,6 +30,7 @@ class ExecutionLimits(BaseModel):
     model_config = ConfigDict(extra="forbid", validate_assignment=True)
 
     max_steps: int = Field(default=100, ge=1, le=10_000)
+    max_concurrency: int = Field(default=4, ge=1, le=100)
     failure_policy: FailurePolicy = FailurePolicy.CONTINUE_INDEPENDENT
 
 
@@ -133,3 +135,37 @@ class SequentialWorkflow:
                     status=ExecutionStatus.BLOCKED,
                     error="workflow stopped after a task failure",
                 )
+
+
+class ParallelWorkflow(SequentialWorkflow):
+    """Execute ready tasks concurrently within the configured limit."""
+
+    async def run(self, plan: Plan) -> ExecutionState:
+        state = ExecutionState(plan=plan)
+        task_map = {task.id: task for task in plan.tasks}
+        while len(state.results) < len(task_map):
+            if state.steps >= self.limits.max_steps:
+                raise WorkflowError(f"workflow exceeded maximum steps of {self.limits.max_steps}")
+            ready = self._next_ready_tasks(task_map, state.results)
+            if not ready:
+                pending = set(task_map) - set(state.results)
+                raise WorkflowError(f"workflow is deadlocked; pending tasks: {sorted(pending)}")
+            batch = ready[: self.limits.max_concurrency]
+
+            async def run_one(task: Task) -> ExecutionResult:
+                context = {dependency: state.results[dependency] for dependency in task.dependencies}
+                if any(result.status in {ExecutionStatus.FAILED, ExecutionStatus.BLOCKED} for result in context.values()):
+                    return ExecutionResult(task_id=task.id, status=ExecutionStatus.BLOCKED, error="a prerequisite task did not succeed")
+                return await self._execute(task, context)
+
+            batch_results = await asyncio.gather(*(run_one(task) for task in batch))
+            for result in batch_results:
+                state.results[result.task_id] = result
+            state.steps += len(batch_results)
+            if self.limits.failure_policy == FailurePolicy.STOP and any(
+                result.status == ExecutionStatus.FAILED for result in batch_results
+            ):
+                self._block_remaining(task_map, state.results)
+                break
+        state.complete = len(state.results) == len(task_map)
+        return state
