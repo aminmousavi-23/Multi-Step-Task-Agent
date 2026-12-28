@@ -9,5 +9,7 @@ The active LangGraph workflow implements bounded planning and execution. The lif
 5. Route execution errors to the terminal state.
 6. Return results, step count, completion state, and any error.
 
-This sequence is documented as a target lifecycle only until the corresponding milestones implement it.
+The ReAct graph is a separate workflow: `agent` validates one model decision; `tools` dispatches only registered and
+schema-valid calls; a conditional edge returns to `agent` while iteration and tool-call budgets permit. A final answer,
+model failure, or exhausted budget ends the graph.
 
