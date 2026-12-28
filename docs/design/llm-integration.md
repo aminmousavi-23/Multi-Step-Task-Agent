@@ -1,14 +1,13 @@
 # LLM integration plan
 
-The project will add real LLM support in a future milestone while keeping the domain, planning, and workflow layers
-provider-agnostic.
+The project adds real LLM support through an infrastructure adapter while keeping the domain, planning, and workflow
+layers provider-agnostic.
 
 ## Planned approach
 
 1. Define an application-level model interface for structured planning, ReAct decisions, and result evaluation.
 2. Keep deterministic fake models for unit and integration tests.
-3. Add a production OpenAI adapter as the first real provider, configured through environment variables.
-4. Add an optional local Ollama adapter behind the same interface when local model execution is required.
+3. Add selectable local Ollama and OpenAI-compatible chat adapters behind one application port.
 5. Validate every model response with Pydantic before it enters workflow state.
 6. Apply timeouts, retry limits, token or request budgets, and explicit tool permissions.
 
@@ -23,9 +22,9 @@ Real model calls will be opt-in through configuration and will not be required f
 use deterministic fakes and recorded fixtures where appropriate. The system will never execute arbitrary code generated
 by a model, and sensitive side effects will require human approval.
 
-## Planned milestone
+## Implemented in Milestone 6
 
-The ReAct loop and tool-calling contract are implemented in Milestone 5 with fake models. Real provider adapters and
-model configuration are scheduled for Milestone 6, after the application contracts are stable. Provider settings will
-come from environment variables; `.env.example` will contain safe placeholders, and local `.env` files will remain
-untracked.
+`ChatModelAgent` implements the existing `AgentModel` port. `build_chat_model` selects `ChatOllama` or `ChatOpenAI`
+according to `LLM_PROVIDER`; tool calls map back into `AgentDecision` and remain validated and executed by the
+application tool registry. Provider timeout, model, endpoint, and credentials are configured through `Settings`. Tests
+inject fake chat models and do not call the network.

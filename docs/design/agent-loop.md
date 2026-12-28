@@ -19,5 +19,5 @@ state for the next decision.
 `ReActLimits` bounds model decisions and tool calls. Reaching either limit terminates the graph with a `limit_reached`
 status. Model failures terminate with a safe error category. Tests use fake models, so the default suite does not need
 credentials or network access. The iteration maximum is capped at ten to remain below LangGraph's default recursion
-limit for the two-node loop. A real provider adapter is planned separately; its environment configuration and
-`.env.example` belong with that adapter milestone.
+limit for the two-node loop. Milestone 6 adds `ChatModelAgent`, which adapts the configured local Ollama or
+OpenAI-compatible LangChain model to this contract. Its tool calls continue through the application `ToolRegistry`.

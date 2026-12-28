@@ -3,7 +3,7 @@ import asyncio
 from multi_step_task_agent.application.execution import ExecutionLimits
 from multi_step_task_agent.application.planning import DeterministicPlanGenerator
 from multi_step_task_agent.domain.models import ExecutionResult, ExecutionStatus, Task
-from multi_step_task_agent.graph.workflow import build_task_agent_graph
+from multi_step_task_agent.infrastructure.langgraph.workflow import build_task_agent_graph
 
 
 class GraphExecutor:

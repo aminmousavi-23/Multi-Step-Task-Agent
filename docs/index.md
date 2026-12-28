@@ -13,6 +13,8 @@ affected by its code and design decisions.
 - [ADR-0001: Project architecture](architecture/decisions/ADR-0001-project-architecture.md)
 - [ADR-0002: Typed domain and application contracts](architecture/decisions/ADR-0002-typed-domain-and-application-contracts.md)
 - [ADR-0003: LangGraph ReAct and controlled tools](architecture/decisions/ADR-0003-langgraph-react-and-controlled-tools.md)
+- [ADR-0004: Clean Architecture framework boundaries](architecture/decisions/ADR-0004-clean-architecture-boundaries.md)
+- [ADR-0005: Dynamic chat providers and settings](architecture/decisions/ADR-0005-dynamic-llm-providers.md)
 
 ## Design
 
@@ -46,4 +48,5 @@ affected by its code and design decisions.
 - [Milestone 3: Sequential and conditional workflow execution](milestones/milestone-03.md)
 - [Milestone 4: Bounded parallel execution](milestones/milestone-04.md)
 - [Milestone 5: ReAct agent and controlled tools](milestones/milestone-05.md)
+- [Milestone 6: Dynamic LLM providers and bounded workers](milestones/milestone-06.md)
 
