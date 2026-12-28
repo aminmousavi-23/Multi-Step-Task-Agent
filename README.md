@@ -18,8 +18,9 @@ deterministic components that remain testable without a live model or external s
 
 ## Status
 
-Milestones 0–6 are implemented. LangGraph is the active orchestration framework, and a dynamic LangChain adapter now
-implements the provider-neutral ReAct model contract for local Ollama or OpenAI-compatible chat endpoints.
+Milestones 0 through 7 are implemented. LangGraph is the active orchestration framework, and dynamic LangChain adapters now
+implement provider-neutral ReAct, evaluation, and refinement contracts for local Ollama or
+OpenAI-compatible chat endpoints.
 
 ## Goals and non-goals
 
@@ -111,7 +112,8 @@ HTTPS except when hosted on localhost. `TASK_AGENT_LOG_LEVEL` optionally control
 - ReAct bounds iterations and tool calls.
 - Tool access is limited to explicitly registered tools.
 - No tool executes arbitrary model-generated code or performs external side effects.
-- There are no retries, token budgets, provider timeouts, human approval UI, or graph checkpoint persistence yet.
+- Task refinements are bounded, and provider timeouts are configured. Token budgets, a human approval UI, and graph
+  checkpoint persistence are not implemented yet.
 
 ## Roadmap
 
@@ -119,7 +121,7 @@ HTTPS except when hosted on localhost. `TASK_AGENT_LOG_LEVEL` optionally control
   execution.
 - [x] Milestone 5: deterministic tools, bounded ReAct contract, and LangGraph loop.
 - [x] Milestone 6: dynamic local/OpenAI-compatible model configuration, typed workers, and bounded delegation.
-- [ ] Milestone 7: evaluation, bounded refinement, and uncertainty handling.
+- [x] Milestone 7: structured evaluation, bounded refinement, and uncertainty handling.
 - [ ] Milestone 8: graph-level fan-out/fan-in, reducers, runtime limits, and persistence decisions.
 - [ ] Milestone 9: final validation and documentation review.
 
@@ -139,6 +141,7 @@ HTTPS except when hosted on localhost. `TASK_AGENT_LOG_LEVEL` optionally control
 - [Testing](docs/development/testing.md)
 - [Milestone 5](docs/milestones/milestone-05.md)
 - [Milestone 6](docs/milestones/milestone-06.md)
+- [Milestone 7](docs/milestones/milestone-07.md)
 
 ## Known limitations
 

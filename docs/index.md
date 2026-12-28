@@ -24,6 +24,7 @@ affected by its code and design decisions.
 - [Workflow execution](design/workflow-execution.md)
 - [Parallel execution](design/parallel-execution.md)
 - [LLM integration plan](design/llm-integration.md)
+- [Evaluation and refinement](design/evaluation.md)
 - [Agent loop](design/agent-loop.md)
 - [Tool system](design/tool-system.md)
 
@@ -49,4 +50,5 @@ affected by its code and design decisions.
 - [Milestone 4: Bounded parallel execution](milestones/milestone-04.md)
 - [Milestone 5: ReAct agent and controlled tools](milestones/milestone-05.md)
 - [Milestone 6: Dynamic LLM providers and bounded workers](milestones/milestone-06.md)
+- [Milestone 7: Evaluation, refinement, and uncertainty](milestones/milestone-07.md)
 

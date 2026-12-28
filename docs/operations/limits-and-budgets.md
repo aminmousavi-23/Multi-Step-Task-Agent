@@ -7,8 +7,10 @@ Implemented limits:
   applies to `ParallelWorkflow`.
 - ReAct: `ReActLimits.max_iterations` defaults to 8 (maximum 10 under the current graph recursion budget);
   `max_tool_calls` defaults to 8.
+- Evaluation: `EvaluationLimits.max_refinements` defaults to 1 and is capped at 5; `minimum_confidence` defaults to 0.75.
 - Tool inputs: each tool has a Pydantic schema with explicit bounds.
 
-There are no provider token budgets, retry policies, or remote-call timeouts because no live LLM provider is configured
-yet. Those controls must be added with the first real adapter.
+Provider calls use `LLM_TIMEOUT_SECONDS` (default 120). The OpenAI-compatible adapter disables SDK retries, while
+application-level task refinements are bounded independently by `EvaluationLimits`. Provider token budgets are not
+currently configured.
 
