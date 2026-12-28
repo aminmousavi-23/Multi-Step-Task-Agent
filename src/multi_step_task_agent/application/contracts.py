@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Protocol, runtime_checkable
 
+from pydantic import BaseModel, ConfigDict, Field
+
 from multi_step_task_agent.domain.models import ExecutionResult, Plan, Task
 
 
@@ -28,12 +30,35 @@ class TaskExecutor(Protocol):
         """Execute ``task`` using completed prerequisite results in ``context``."""
 
 
+class ResultEvaluation(BaseModel):
+    """Structured quality decision with explicit confidence and uncertainty."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    accepted: bool
+    confidence: float = Field(ge=0, le=1)
+    feedback: str | None = Field(default=None, max_length=2_000)
+    uncertainty_notes: tuple[str, ...] = Field(default=(), max_length=20)
+
+
 @runtime_checkable
 class ResultEvaluator(Protocol):
-    """Assess whether a task result is acceptable for the workflow."""
+    """Assess quality, confidence, and unresolved uncertainty for a task result."""
 
-    async def evaluate_result(self, task: Task, result: ExecutionResult) -> bool:
-        """Return whether ``result`` satisfies the task's completion criteria."""
+    async def evaluate_result(self, task: Task, result: ExecutionResult) -> ResultEvaluation:
+        """Return a validated decision about the result."""
+
+
+class TaskRefiner(Protocol):
+    """Improve a task after its previous result failed evaluation."""
+
+    async def refine_task(
+        self,
+        task: Task,
+        result: ExecutionResult,
+        evaluation: ResultEvaluation,
+    ) -> Task:
+        """Return a revised task while retaining its identity and dependencies."""
 
 
 class Worker(Protocol):
