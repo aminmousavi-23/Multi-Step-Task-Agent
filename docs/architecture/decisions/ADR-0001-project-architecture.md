@@ -13,7 +13,7 @@ A single agent script would mix validation, planning, model calls, tool executio
 
 ## Decision
 
-Use a layered Python package with domain, application, infrastructure, and graph/workflow boundaries. Use LangGraph 1.x as the orchestration runtime while keeping provider and tool integrations behind application-level contracts. Use Pydantic 2.x at system boundaries and standard logging for the initial foundation.
+Use a layered Python package with domain, application, and infrastructure boundaries. Use LangGraph 1.x as the orchestration runtime while keeping provider and tool integrations behind application-level contracts. Use Pydantic 2.x at system boundaries and standard logging for the initial foundation. The later Clean Architecture folder placement is recorded in ADR-0004.
 
 ## Alternatives considered
 

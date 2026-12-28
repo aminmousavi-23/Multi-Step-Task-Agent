@@ -7,7 +7,11 @@ from typing import Any, Literal, TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from multi_step_task_agent.application.contracts import PlanGenerator, TaskExecutor
-from multi_step_task_agent.application.execution import ExecutionLimits, ParallelWorkflow, SequentialWorkflow
+from multi_step_task_agent.application.execution import (
+    ExecutionLimits,
+    ParallelWorkflow,
+    SequentialWorkflow,
+)
 from multi_step_task_agent.domain.models import ExecutionResult, Plan
 
 
@@ -39,7 +43,11 @@ def build_task_agent_graph(
         return {"plan": plan, "error": ""}
 
     async def execute_node(state: TaskAgentGraphState) -> dict[str, Any]:
-        workflow = ParallelWorkflow(executor, active_limits) if parallel else SequentialWorkflow(executor, active_limits)
+        workflow = (
+            ParallelWorkflow(executor, active_limits)
+            if parallel
+            else SequentialWorkflow(executor, active_limits)
+        )
         try:
             execution_state = await workflow.run(state["plan"])
         except Exception as exc:  # noqa: BLE001

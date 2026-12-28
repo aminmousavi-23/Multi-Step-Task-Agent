@@ -19,7 +19,7 @@ Add a bounded provider-neutral ReAct loop, deterministic tools, explicit tool pe
 
 - `src/multi_step_task_agent/application/react.py`
 - `src/multi_step_task_agent/application/tools.py`
-- `src/multi_step_task_agent/graph/react_workflow.py`
+- `src/multi_step_task_agent/infrastructure/langgraph/react_workflow.py` (moved in Milestone 6)
 - `tests/test_tools.py`
 - `tests/test_react_graph.py`
 
@@ -43,6 +43,6 @@ No real LLM adapter is implemented yet. When provider support begins, settings w
 `.env.example`, and an ignored local `.env` file. Tool outputs and the risk helper are deterministic aids, not
 authoritative business decisions.
 
-## Recommended next milestone
+## Follow-up implemented in Milestone 6
 
-Milestone 6: add real provider adapters and bounded orchestrator-worker delegation.
+Milestone 6 added selectable Ollama and OpenAI-compatible providers and bounded orchestrator-worker delegation.

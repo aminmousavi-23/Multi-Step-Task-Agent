@@ -18,8 +18,8 @@ deterministic components that remain testable without a live model or external s
 
 ## Status
 
-Milestones 0–5 are implemented. LangGraph is the active orchestration framework. No real LLM provider is configured yet;
-the ReAct loop uses the provider-neutral `AgentModel` contract and deterministic fake models in tests.
+Milestones 0–6 are implemented. LangGraph is the active orchestration framework, and a dynamic LangChain adapter now
+implements the provider-neutral ReAct model contract for local Ollama or OpenAI-compatible chat endpoints.
 
 ## Goals and non-goals
 
@@ -32,6 +32,8 @@ business APIs, and arbitrary code execution from model output.
 - Python 3.14+
 - LangGraph 1.x
 - Pydantic 2.x
+- LangChain OpenAI and Ollama adapters
+- Pydantic Settings for environment configuration
 - `uv` for dependency management
 - pytest for tests
 - Python standard logging
@@ -40,15 +42,17 @@ Resolved package versions are recorded in `uv.lock`.
 
 ## Architecture
 
-Domain models and business rules are isolated from application contracts. LangGraph nodes compose planning, task
-execution, and the bounded ReAct loop. Infrastructure adapters can implement application protocols without leaking
-provider SDK types into domain state.
+Domain models and business rules are isolated from application contracts. Infrastructure adapters implement application
+protocols without leaking framework or provider SDK types into core state. Clean Architecture dependency direction is
+`infrastructure -> application -> domain`.
 
 ```text
 src/multi_step_task_agent/
-├── domain/          # task, plan, status, and result models
-├── application/     # contracts, planning, execution, ReAct, and tools
-└── graph/           # LangGraph state, nodes, and conditional routes
+├── domain/                  # entities and business rules
+├── application/             # ports, use cases, tools, worker dispatch
+└── infrastructure/
+    ├── langgraph/           # graph state, nodes, and routing
+    └── llm/                 # provider SDK adapters
 ```
 
 The goal workflow runs `plan -> execute` and routes errors to a terminal state. The ReAct graph loops
@@ -76,12 +80,11 @@ Every tool validates its arguments with Pydantic. Unknown tools, invalid argumen
 observations. `ReActLimits` bounds model decisions and tool calls. The default tests use fake models and need no
 credentials or network access.
 
-## Real LLM plan and configuration
+## LLM configuration
 
-OpenAI is planned as the first real provider, with Ollama as an optional local adapter. Both will implement `AgentModel`
-behind the provider boundary. When provider support is implemented, configuration will load from environment variables,
-`.env.example` will contain names and safe placeholders only, and `.env` will be ignored by Git. No provider secret is
-currently required or stored.
+`LLM_PROVIDER=local` selects Ollama at `OLLAMA_HOST`; `LLM_PROVIDER=openai_compatible` selects `ChatOpenAI` at
+`OPENAI_BASE_URL` and requires `OPENAI_API_KEY`. Copy `.env.example` to `.env` to change the defaults. The local `.env`
+is ignored by Git. Deterministic tests inject fake chat models and need no credentials or running Ollama server.
 
 ## Setup and tests
 
@@ -97,8 +100,9 @@ supplying implementations of the relevant application protocols.
 
 ## Configuration and logging
 
-No environment variables are required currently. `TASK_AGENT_LOG_LEVEL` optionally controls standard logging and
-defaults to `INFO`. Provider settings will be added with the real provider adapter milestone.
+`LLM_MODEL` selects the provider model and `LLM_TIMEOUT_SECONDS` bounds requests. OpenAI-compatible endpoints must use
+HTTPS except when hosted on localhost. `TASK_AGENT_LOG_LEVEL` optionally controls standard logging and defaults to
+`INFO`.
 
 ## Limits and safety
 
@@ -114,7 +118,7 @@ defaults to `INFO`. Provider settings will be added with the real provider adapt
 - [x] Milestones 0–4: foundation, domain contracts, deterministic planning, sequential execution, and bounded parallel
   execution.
 - [x] Milestone 5: deterministic tools, bounded ReAct contract, and LangGraph loop.
-- [ ] Milestone 6: real LLM adapters, environment configuration, specialized workers, and bounded delegation.
+- [x] Milestone 6: dynamic local/OpenAI-compatible model configuration, typed workers, and bounded delegation.
 - [ ] Milestone 7: evaluation, bounded refinement, and uncertainty handling.
 - [ ] Milestone 8: graph-level fan-out/fan-in, reducers, runtime limits, and persistence decisions.
 - [ ] Milestone 9: final validation and documentation review.
@@ -134,9 +138,10 @@ defaults to `INFO`. Provider settings will be added with the real provider adapt
 - [Development setup](docs/development/setup.md)
 - [Testing](docs/development/testing.md)
 - [Milestone 5](docs/milestones/milestone-05.md)
+- [Milestone 6](docs/milestones/milestone-06.md)
 
 ## Known limitations
 
-Task decomposition is deterministic and sequential rather than semantically inferred. Risk classification is a
-transparent keyword heuristic. No real model provider, CLI, persistence, external integration, or human approval
-interface is implemented.
+Task decomposition remains deterministic. Risk classification is a transparent keyword heuristic. OpenAI calls require
+an explicitly configured API key; there is no CLI, graph persistence, external business integration, or human approval
+interface yet. Wikipedia configuration is not active because the project has no Wikipedia adapter.

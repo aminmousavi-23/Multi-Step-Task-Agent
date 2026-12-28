@@ -57,7 +57,9 @@ def build_react_graph(
                 "decision": decision,
                 "iterations": iterations + 1,
                 "status": "limit_reached",
-                "answer": "Stopped before tool execution because the maximum tool-call limit was reached.",
+                "answer": (
+                    "Stopped before tool execution because the maximum tool-call limit was reached."
+                ),
             }
         patch: dict[str, Any] = {"decision": decision, "iterations": iterations + 1}
         if decision.action == "final":

@@ -2,7 +2,7 @@ import asyncio
 
 from multi_step_task_agent.application.react import AgentDecision, ReActLimits
 from multi_step_task_agent.application.tools import ToolObservation, default_tool_registry
-from multi_step_task_agent.graph.react_workflow import build_react_graph
+from multi_step_task_agent.infrastructure.langgraph.react_workflow import build_react_graph
 
 
 class FakeAgentModel:
