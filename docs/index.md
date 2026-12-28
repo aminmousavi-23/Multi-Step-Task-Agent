@@ -1,6 +1,7 @@
 ﻿# Documentation index
 
-This documentation describes the implemented system as it evolves. Each milestone updates the documents that are affected by its code and design decisions.
+This documentation describes the implemented system as it evolves. Each milestone updates the documents that are
+affected by its code and design decisions.
 
 ## Architecture
 
@@ -10,6 +11,8 @@ This documentation describes the implemented system as it evolves. Each mileston
 - [State management](architecture/state-management.md)
 - [LangGraph workflow](architecture/langgraph-workflow.md)
 - [ADR-0001: Project architecture](architecture/decisions/ADR-0001-project-architecture.md)
+- [ADR-0002: Typed domain and application contracts](architecture/decisions/ADR-0002-typed-domain-and-application-contracts.md)
+- [ADR-0003: LangGraph ReAct and controlled tools](architecture/decisions/ADR-0003-langgraph-react-and-controlled-tools.md)
 
 ## Design
 
@@ -19,7 +22,8 @@ This documentation describes the implemented system as it evolves. Each mileston
 - [Workflow execution](design/workflow-execution.md)
 - [Parallel execution](design/parallel-execution.md)
 - [LLM integration plan](design/llm-integration.md)
-- [LLM integration plan](design/llm-integration.md)
+- [Agent loop](design/agent-loop.md)
+- [Tool system](design/tool-system.md)
 
 ## Development
 
@@ -41,4 +45,5 @@ This documentation describes the implemented system as it evolves. Each mileston
 - [Milestone 2: Task decomposition and planning engine](milestones/milestone-02.md)
 - [Milestone 3: Sequential and conditional workflow execution](milestones/milestone-03.md)
 - [Milestone 4: Bounded parallel execution](milestones/milestone-04.md)
+- [Milestone 5: ReAct agent and controlled tools](milestones/milestone-05.md)
 

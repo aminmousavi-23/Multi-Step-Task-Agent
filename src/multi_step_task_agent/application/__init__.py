@@ -14,6 +14,8 @@ from .execution import (
     SequentialWorkflow,
     WorkflowError,
 )
+from .react import AgentDecision, AgentModel, ReActLimits
+from .tools import ToolObservation, ToolRegistry, default_tool_registry
 
 __all__ = [
     "DeterministicPlanGenerator",
@@ -26,4 +28,10 @@ __all__ = [
     "ParallelWorkflow",
     "SequentialWorkflow",
     "WorkflowError",
+    "AgentDecision",
+    "AgentModel",
+    "ReActLimits",
+    "ToolObservation",
+    "ToolRegistry",
+    "default_tool_registry",
 ]
