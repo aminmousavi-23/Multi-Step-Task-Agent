@@ -2,7 +2,7 @@
 
 # Multi-Step Task Agent
 
-**Give it a goal. Get a structured, executable plan.**
+**Give it a goal. A bounded ReAct agent works through it with local tools.**
 
 ![Python](https://img.shields.io/badge/Python-3.14%2B-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-1.x-7c3aed)
@@ -12,91 +12,60 @@
 
 </div>
 
-A production-minded internal business assistant that turns a high-level goal into a structured plan and executes its
-tasks through bounded LangGraph workflows. Planning and tools have deterministic implementations, while optional
-LangChain adapters connect the ReAct, evaluation, and refinement features to local Ollama or OpenAI-compatible models.
+An internal business assistant built on LangGraph. It offers a CLI and a Streamlit chat UI, and connects to local
+Ollama or OpenAI-compatible models.
 
-## Status
+## Features
 
-Milestones 0 through 9 are implemented. Task planning remains deterministic; LangChain adapters provide optional ReAct,
-evaluation, and refinement features.
-
-## Objectives and features
-
-- Convert a text goal into validated tasks with explicit dependencies.
-- Execute dependency-ready tasks with bounded LangGraph fan-out and fan-in.
-- Choose deterministic task execution supplied through the `TaskExecutor` application contract.
-- Run a separate model-driven ReAct agent with explicitly registered deterministic tools.
-- Evaluate successful results and optionally refine tasks within a fixed retry budget.
-- Surface failed work, unresolved uncertainty, and limit stops in structured graph state.
-- Keep the domain and application layers independent of LangGraph and provider SDKs.
-- Run the default test suite without API credentials, Ollama, or network access.
-
-The included deterministic planner links generated tasks in order. To fan out truly independent work, provide a
-`PlanGenerator` that returns tasks without dependencies between them.
-
-## Technology
-
-- Python 3.14+
-- LangGraph 1.x
-- Pydantic 2.x and Pydantic Settings
-- LangChain Ollama and OpenAI-compatible chat adapters
-- `uv` for dependency management
-- pytest and Ruff
-
-Resolved dependency versions are recorded in `uv.lock`.
+- ReAct agent with explicitly registered, validated tools and hard iteration and tool-call limits.
+- Task graph with deterministic planning, parallel execution, and optional evaluation and refinement.
+- Streamlit UI with light and dark themes, sample tasks, animations, and a subtask to-do list.
+- Clean Architecture: domain and application layers do not depend on LangGraph or provider SDKs.
+- Tests run offline, without API keys or Ollama.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    User[Application caller] --> TaskGraph[LangGraph task workflow]
-    TaskGraph --> Planning[Deterministic planner]
-    TaskGraph --> Executor[Application TaskExecutor]
-    ReActGraph[LangGraph ReAct workflow] --> Agent[ChatModelAgent]
+    User[CLI or Streamlit user] --> Presentation
+    Presentation --> ReAct[LangGraph ReAct workflow]
+    ReAct --> Agent[ChatModelAgent]
     Agent --> Provider[Ollama or OpenAI-compatible model]
-    Agent --> Registry[Validated ToolRegistry]
-    Registry --> Tools[Deterministic local tools]
-    TaskGraph --> Domain[Validated domain models]
-    Executor --> Domain
+    Agent --> Registry[ToolRegistry]
+    Registry --> Tools[Local tools]
 ```
 
-Clean Architecture dependency direction is `infrastructure -> application -> domain`. LangGraph and provider SDK
-adapters live under `infrastructure`; application contracts do not depend on those frameworks.
+Dependencies point inward: `presentation -> infrastructure/application -> domain`.
 
 ## Project structure
 
 ```text
 src/multi_step_task_agent/
-  domain/                 Validated task, plan, and result models
-  application/            Ports, planning, execution, tools, evaluation, and workers
-  infrastructure/
-    langgraph/            Task fan-out graph and bounded ReAct graph
-    llm/                  LangChain provider and structured-output adapters
-tests/                    Deterministic offline test suite
-docs/                     Architecture, development, operations, and milestone guides
+  domain/            Task, plan, and result models
+  application/       Ports, planning, execution, tools, and evaluation
+  infrastructure/    LangGraph workflows and LLM adapters
+  presentation/      CLI, shared runtime, and Streamlit UI
+    streamlit_app.py   Chat screen
+    theme.py           Light and dark colors
+    board.py           Sample tasks and subtask list
+    animations/        Lottie JSON files
+vendor/              Local streamlit-lottie wheel (keep it in Git)
+tests/               Offline test suite
+docs/                Design and operations guides
 ```
 
-## Requirements and installation
+## Getting started
 
-Use Python 3.14+ and install `uv`. From the repository root, install the locked project and development tools:
-
-```powershell
-uv sync --dev
-```
-
-There is no command-line interface or web service yet. Run the compiled graphs from Python as shown below.
-
-## Configuration
-
-The deterministic task graph needs no model configuration. The ReAct graph reads `.env` through `Settings()`. Copy the
-example file before using a provider:
+You need Python 3.14+ and [uv](https://docs.astral.sh/uv/).
 
 ```powershell
+uv sync --dev --extra ui      # omit --extra ui if you only need the CLI
 Copy-Item .env.example .env
 ```
 
-Local Ollama is the default:
+### Configure a model
+
+Local Ollama is the default. Pull the model with `ollama pull llama3.2:3b`.
 
 ```dotenv
 LLM_PROVIDER=local
@@ -105,7 +74,7 @@ OLLAMA_HOST=http://127.0.0.1:11434
 LLM_TIMEOUT_SECONDS=120
 ```
 
-For an OpenAI-compatible Chat Completions endpoint, set:
+For an OpenAI-compatible endpoint:
 
 ```dotenv
 LLM_PROVIDER=openai_compatible
@@ -114,112 +83,38 @@ OPENAI_BASE_URL=https://api.openai.com/v1
 OPENAI_API_KEY=your-private-key
 ```
 
-Use the model name and endpoint supported by your provider. The endpoint must use HTTPS except for localhost. Keep
-credentials in the ignored local `.env`; never put real secrets in `.env.example` or source files.
+The model must support tool calling. Endpoints must use HTTPS, except on localhost. Never commit `.env`.
 
-## Run the application
+## Usage
 
-### Execute a task graph
-
-The task graph uses deterministic planning and your implementation of the `TaskExecutor` contract. Save this example
-as `task_demo.py` in the repository root and run `uv run python task_demo.py`:
-
-```python
-import asyncio
-from collections.abc import Mapping
-
-from multi_step_task_agent.application.planning import DeterministicPlanGenerator
-from multi_step_task_agent.domain.models import ExecutionResult, ExecutionStatus, Task
-from multi_step_task_agent.infrastructure.langgraph import build_task_agent_graph
-
-
-class ExampleExecutor:
-    async def execute_task(
-        self,
-        task: Task,
-        context: Mapping[str, ExecutionResult],
-    ) -> ExecutionResult:
-        # Replace this with the business operation your application needs.
-        return ExecutionResult(
-            task_id=task.id,
-            status=ExecutionStatus.SUCCEEDED,
-            output=f"Completed: {task.description}",
-        )
-
-
-async def main() -> None:
-    graph = build_task_agent_graph(DeterministicPlanGenerator(), ExampleExecutor())
-    state = await graph.ainvoke({"goal": "Draft a project scope; List open risks"})
-
-    print(state["plan"].model_dump_json(indent=2))
-    for task_id, result in state["results"].items():
-        print(task_id, result.status, result.output or result.error)
-
-
-asyncio.run(main())
-```
-
-The returned state contains `plan`, `results`, `steps`, `complete`, and `error`. The executor decides what each task
-actually does. The deterministic planner links these example tasks in order, so the second task waits for the first.
-
-### Run the ReAct tool agent
-
-The ReAct graph uses a configured chat model to select from the registered local tools. For the default local provider,
-make sure Ollama is running and pull the configured model:
+### Web UI
 
 ```powershell
-ollama pull llama3.2:3b
+uv run streamlit run src/multi_step_task_agent/presentation/streamlit_app.py
 ```
 
-Save the following as `react_demo.py` in the repository root and run `uv run python react_demo.py`:
+- Type a goal or pick a sample task.
+- Open **Subtasks** to see the list items from the answer, then mark them To do, Doing, or Done.
+- Change the model and run limits in the sidebar.
 
-```python
-import asyncio
+Statuses are set by hand. Chat and subtasks last only for the browser session, and each goal starts a fresh run.
 
-from multi_step_task_agent.application.tools import default_tool_registry
-from multi_step_task_agent.infrastructure.config import Settings
-from multi_step_task_agent.infrastructure.langgraph import build_react_graph
-from multi_step_task_agent.infrastructure.llm.agent_model import ChatModelAgent
+### CLI
 
-
-async def main() -> None:
-    graph = build_react_graph(ChatModelAgent(Settings()), default_tool_registry())
-    state = await graph.ainvoke({"goal": "Use the calculator tool to add 17 and 25."})
-    print(state["answer"])
-    print(state.get("observations", []))
-
-
-asyncio.run(main())
+```powershell
+uv run multi-step-task-agent
+uv run multi-step-task-agent "Use the calculator to add 17 and 25."
+uv run multi-step-task-agent --json "Create a checklist for launching a pilot."
+uv run multi-step-task-agent --max-iterations 6 --max-tool-calls 4 "Assess these risks: data loss; delay"
 ```
-
-`Settings()` loads `.env`. The selected model must support tool calling. The task graph does not call an LLM for planning
-or execution unless the `TaskExecutor` you provide does so.
-
-## Task and ReAct lifecycle
-
-The task graph plans once, dispatches dependency-ready tasks with LangGraph `Send`, and merges task results with state
-reducers before scheduling the next dependency wave. `ExecutionLimits.max_concurrency` and `max_steps` bound a run.
-`CONTINUE_INDEPENDENT` lets unrelated work continue after a failure; `STOP` completes the current parallel wave and
-blocks pending tasks.
-
-The separate ReAct graph loops through `agent -> tools -> agent` until the model gives a final response or a configured
-limit/error ends the run. Tools are validated and dispatched by the application `ToolRegistry`; model output cannot
-execute arbitrary code. ReAct iteration and tool-call budgets have hard defaults.
-
-For optional quality checks, wrap a `TaskExecutor` with `EvaluatedTaskExecutor` and provide a `ResultEvaluator` and,
-when refinements are enabled, a `TaskRefiner`. Evaluation requires accepted output, sufficient confidence, and no
-unresolved uncertainty. Refinements only change task title and description and are bounded by `EvaluationLimits`.
 
 ## Add a tool
 
-Implement the application `Tool` protocol with a unique name, clear description, Pydantic `args_schema`, and a
-deterministic `execute()` method that returns JSON-compatible data. Register it in a `ToolRegistry` and pass that
-registry to `build_react_graph()`. Keep external I/O in an infrastructure adapter and inject that adapter into the tool.
-See [tool system](docs/design/tool-system.md) for the contracts and validation behavior.
+Implement the `Tool` protocol (unique name, description, Pydantic `args_schema`, and a deterministic `execute()` that
+returns JSON-compatible data). Register it in a `ToolRegistry` and pass the registry to `build_react_graph()`.
+See [tool system](docs/design/tool-system.md).
 
 ## Tests and quality checks
-
-Run the full deterministic suite and lint checks from the project root:
 
 ```powershell
 uv run pytest
@@ -227,37 +122,16 @@ uvx ruff check src tests
 uv lock --check
 ```
 
-Tests use fake executors and chat models. They do not require credentials, a live Ollama service, or external network
-access.
+## Troubleshooting
 
-## Error handling and troubleshooting
+| Problem | What to check |
+| --- | --- |
+| Settings are rejected | Variable names and endpoint scheme in `.env` |
+| Ollama requests fail | The service is running at `OLLAMA_HOST` and the model is pulled |
+| OpenAI-compatible calls fail | Key, base URL, model name, and tool-calling support |
+| Run ends with `limit_reached` | Raise the model turn or tool call limit |
+| `streamlit-lottie` is not found | The wheel exists in `vendor/` |
 
-- If settings reject the provider configuration, check the `.env` variable names and endpoint scheme.
-- If Ollama requests fail, make sure the service is available at `OLLAMA_HOST` and the configured model is pulled.
-- If an OpenAI-compatible call fails, verify the key, base URL, model name, and support for tool calling.
-- A task graph result with `complete=False` or a non-empty `error` indicates planning, scheduling, or runtime-limit
-  failure; inspect each task in `results` for its outcome.
-- ReAct returns its `status`, `iterations`, and `tool_calls` alongside the answer and observations. `limit_reached`
-  means the configured budget stopped the loop.
+## Documentation
 
-## Documentation and decisions
-
-- [Documentation index](docs/index.md)
-- [Architecture overview](docs/architecture/overview.md)
-- [LangGraph workflow](docs/architecture/langgraph-workflow.md)
-- [State management](docs/architecture/state-management.md)
-- [Application contracts](docs/design/application-contracts.md)
-- [Task planning](docs/design/task-planning.md)
-- [Tool system](docs/design/tool-system.md)
-- [Evaluation and refinement](docs/design/evaluation.md)
-- [Configuration](docs/development/configuration.md)
-- [Testing](docs/development/testing.md)
-- [Limits and budgets](docs/operations/limits-and-budgets.md)
-- [Architecture Decision Records](docs/architecture/decisions/)
-
-## Known limitations and future work
-
-Task decomposition remains deterministic. The included executor example is only a template; applications must provide
-their own task behavior. Risk assessment is a keyword-based triage aid, not a business judgment. The project has no CLI,
-web UI, persistent run store, human approval interface, or external business integrations. See the roadmap and milestone
-notes in the [documentation index](docs/index.md) for the current project scope.
+See the [documentation index](docs/index.md) and [architecture decisions](docs/architecture/decisions/).

@@ -15,7 +15,15 @@ dependencies = [
   "langgraph>=1.0,<2.0",
   "pydantic>=2.0,<3.0",
   "pydantic-settings>=2.16.4",
+  "streamlit>=1.69.0",
+  "streamlit-lottie",
 ]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.40,<2.0"]
+
+[project.scripts]
+multi-step-task-agent = "multi_step_task_agent.presentation.cli:main"
 
 [dependency-groups]
 dev = [
@@ -40,4 +48,7 @@ target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
+
+[tool.uv.sources]
+streamlit-lottie = { path = "vendor/streamlit_lottie-0.0.5-py3-none-any.whl" }
 
