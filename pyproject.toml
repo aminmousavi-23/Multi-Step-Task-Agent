@@ -9,6 +9,7 @@ authors = [
   { name = "Multi-Step Task Agent Contributors" }
 ]
 dependencies = [
+  "graphlib>=0.9.5",
   "langchain-ollama>=1.2.0",
   "langchain-openai>=1.8.11",
   "langgraph>=1.0,<2.0",

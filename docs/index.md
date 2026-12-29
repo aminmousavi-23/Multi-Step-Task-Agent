@@ -15,6 +15,7 @@ affected by its code and design decisions.
 - [ADR-0003: LangGraph ReAct and controlled tools](architecture/decisions/ADR-0003-langgraph-react-and-controlled-tools.md)
 - [ADR-0004: Clean Architecture framework boundaries](architecture/decisions/ADR-0004-clean-architecture-boundaries.md)
 - [ADR-0005: Dynamic chat providers and settings](architecture/decisions/ADR-0005-dynamic-llm-providers.md)
+- [ADR-0006: Graph fan-out and stateless execution](architecture/decisions/ADR-0006-graph-fanout-and-persistence.md)
 
 ## Design
 
@@ -51,4 +52,5 @@ affected by its code and design decisions.
 - [Milestone 5: ReAct agent and controlled tools](milestones/milestone-05.md)
 - [Milestone 6: Dynamic LLM providers and bounded workers](milestones/milestone-06.md)
 - [Milestone 7: Evaluation, refinement, and uncertainty](milestones/milestone-07.md)
+- [Milestone 8: Graph fan-out, reducers, and runtime limits](milestones/milestone-08.md)
 

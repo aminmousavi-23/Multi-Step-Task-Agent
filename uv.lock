@@ -146,6 +146,12 @@ wheels = [
 ]
 
 [[package]]
+name = "graphlib"
+version = "0.9.5"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/68/06/85df946b33098888da6f727bf278716ed33b826eaac94f3d9ed66dabb872/graphlib-0.9.5.tar.gz", hash = "sha256:6b74e169ef0fb92bab15e617f9eb4c60a2d9ad4187cc5e4e4fb24d9601f2437f", size = 8039, upload-time = "2014-06-12T18:11:33.608Z" }
+
+[[package]]
 name = "h11"
 version = "0.16.0"
 source = { registry = "https://pypi.org/simple" }
@@ -504,6 +510,7 @@ name = "multi-step-task-agent"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "graphlib" },
     { name = "langchain-ollama" },
     { name = "langchain-openai" },
     { name = "langgraph" },
@@ -518,6 +525,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "graphlib", specifier = ">=0.9.5" },
     { name = "langchain-ollama", specifier = ">=1.2.0" },
     { name = "langchain-openai", specifier = ">=1.8.11" },
     { name = "langgraph", specifier = ">=1.0,<2.0" },
