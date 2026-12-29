@@ -10,6 +10,8 @@
 ![uv](https://img.shields.io/badge/uv-0.4%2B-DE5FE9?logo=uv&logoColor=white)
 ![pytest](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)
 
+<img src="docs/files/streamlit-preview.gif" alt="Multi-Step Task Agent showing the subtasks" width="900">
+
 </div>
 
 An internal business assistant built on LangGraph. It offers a CLI and a Streamlit chat UI, and connects to local
