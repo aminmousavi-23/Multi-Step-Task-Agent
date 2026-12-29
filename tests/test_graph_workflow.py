@@ -7,12 +7,24 @@ from multi_step_task_agent.infrastructure.langgraph.workflow import build_task_a
 
 
 class GraphExecutor:
-    async def execute_task(self, task: Task, context: dict[str, ExecutionResult]) -> ExecutionResult:
-        return ExecutionResult(task_id=task.id, status=ExecutionStatus.SUCCEEDED, output=task.description)
+    async def execute_task(
+        self,
+        task: Task,
+        context: dict[str, ExecutionResult],
+    ) -> ExecutionResult:
+        return ExecutionResult(
+            task_id=task.id,
+            status=ExecutionStatus.SUCCEEDED,
+            output=task.description,
+        )
 
 
 def test_langgraph_runs_planning_and_execution() -> None:
-    graph = build_task_agent_graph(DeterministicPlanGenerator(), GraphExecutor(), limits=ExecutionLimits(max_concurrency=2))
+    graph = build_task_agent_graph(
+        DeterministicPlanGenerator(),
+        GraphExecutor(),
+        limits=ExecutionLimits(max_concurrency=2),
+    )
     result = asyncio.run(graph.ainvoke({"goal": "Draft scope; Review risks"}))
     assert result["error"] == ""
     assert result["complete"] is True

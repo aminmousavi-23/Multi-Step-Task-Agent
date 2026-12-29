@@ -6,4 +6,6 @@ Milestone 3 adds `SequentialWorkflow`, an application-level executor that keeps 
 
 `FailurePolicy.CONTINUE_INDEPENDENT` allows tasks without failed prerequisites to continue. `FailurePolicy.STOP` blocks all unstarted tasks after the first failure. `ExecutionLimits.max_steps` prevents unbounded execution.
 
-The implementation is independent of LangGraph. LangGraph nodes and conditional edges will be introduced in Milestone 8 using the same state and routing semantics.
+`SequentialWorkflow` and `ParallelWorkflow` remain application-level implementations for direct use. The infrastructure
+LangGraph graph now schedules ready tasks with `Send`, merges concurrent results through reducers, and applies the same
+dependency and failure semantics. See [LangGraph workflow](../architecture/langgraph-workflow.md).

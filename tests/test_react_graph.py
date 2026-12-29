@@ -38,7 +38,9 @@ def test_react_graph_exposes_tool_failures_as_observations() -> None:
         AgentDecision(action="tool", tool_name="not_registered", arguments={}),
         AgentDecision(action="final", answer="No registered tool matched."),
     ])
-    state = asyncio.run(build_react_graph(model, default_tool_registry()).ainvoke({"goal": "Use a tool"}))
+    state = asyncio.run(
+        build_react_graph(model, default_tool_registry()).ainvoke({"goal": "Use a tool"}),
+    )
     assert state["observations"][0].ok is False
     assert model.received_observations[1][0].error == "tool is not registered"
 
@@ -48,7 +50,11 @@ def test_react_graph_stops_at_tool_call_limit() -> None:
         AgentDecision(action="tool", tool_name="calculator", arguments={"expression": "2+2"}),
     ])
     state = asyncio.run(
-        build_react_graph(model, default_tool_registry(), limits=ReActLimits(max_tool_calls=1)).ainvoke(
+        build_react_graph(
+            model,
+            default_tool_registry(),
+            limits=ReActLimits(max_tool_calls=1),
+        ).ainvoke(
             {"goal": "Calculate"},
         ),
     )
@@ -62,7 +68,11 @@ def test_react_graph_does_not_execute_when_tool_limit_is_zero() -> None:
         AgentDecision(action="tool", tool_name="calculator", arguments={"expression": "2+2"}),
     ])
     state = asyncio.run(
-        build_react_graph(model, default_tool_registry(), limits=ReActLimits(max_tool_calls=0)).ainvoke(
+        build_react_graph(
+            model,
+            default_tool_registry(),
+            limits=ReActLimits(max_tool_calls=0),
+        ).ainvoke(
             {"goal": "Calculate"},
         ),
     )

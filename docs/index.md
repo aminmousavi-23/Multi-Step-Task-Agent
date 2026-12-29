@@ -53,4 +53,5 @@ affected by its code and design decisions.
 - [Milestone 6: Dynamic LLM providers and bounded workers](milestones/milestone-06.md)
 - [Milestone 7: Evaluation, refinement, and uncertainty](milestones/milestone-07.md)
 - [Milestone 8: Graph fan-out, reducers, and runtime limits](milestones/milestone-08.md)
+- [Milestone 9: Final validation and documentation review](milestones/milestone-09.md)
 

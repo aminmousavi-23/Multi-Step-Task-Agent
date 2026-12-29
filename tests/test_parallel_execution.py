@@ -10,7 +10,11 @@ class DelayedExecutor:
         self.active = 0
         self.max_active = 0
 
-    async def execute_task(self, task: Task, context: dict[str, ExecutionResult]) -> ExecutionResult:
+    async def execute_task(
+        self,
+        task: Task,
+        context: dict[str, ExecutionResult],
+    ) -> ExecutionResult:
         self.calls.append(task.id)
         self.active += 1
         self.max_active = max(self.max_active, self.active)
@@ -21,7 +25,10 @@ class DelayedExecutor:
 
 def test_parallel_workflow_runs_independent_tasks_concurrently() -> None:
     executor = DelayedExecutor()
-    plan = Plan(goal="parallel", tasks=tuple(Task(id=i, title=i, description=i) for i in ("a", "b", "c")))
+    plan = Plan(
+        goal="parallel",
+        tasks=tuple(Task(id=i, title=i, description=i) for i in ("a", "b", "c")),
+    )
     state = asyncio.run(ParallelWorkflow(executor, ExecutionLimits(max_concurrency=2)).run(plan))
     assert executor.max_active == 2
     assert executor.calls == ["a", "b", "c"]

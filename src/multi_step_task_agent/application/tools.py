@@ -65,17 +65,29 @@ class ToolRegistry:
     def dispatch(self, name: str, arguments: dict[str, Any]) -> ToolObservation:
         tool = self._tools.get(name)
         if tool is None:
-            return ToolObservation(tool_name=name or "unknown", ok=False, error="tool is not registered")
+            return ToolObservation(
+                tool_name=name or "unknown",
+                ok=False,
+                error="tool is not registered",
+            )
         try:
             validated = tool.args_schema.model_validate(arguments)
         except ValidationError:
-            return ToolObservation(tool_name=name, ok=False, error="tool arguments failed validation")
+            return ToolObservation(
+                tool_name=name,
+                ok=False,
+                error="tool arguments failed validation",
+            )
         try:
             data = tool.execute(validated)
-            # Ensure implementations return only JSON-compatible values before crossing the boundary.
+            # Keep return values JSON-compatible across the tool boundary.
             json.dumps(data, allow_nan=False)
         except Exception as exc:  # noqa: BLE001 - convert tool failures to observations
-            return ToolObservation(tool_name=name, ok=False, error=f"tool execution failed: {type(exc).__name__}")
+            return ToolObservation(
+                tool_name=name,
+                ok=False,
+                error=f"tool execution failed: {type(exc).__name__}",
+            )
         return ToolObservation(tool_name=name, ok=True, data=data)
 
 
@@ -87,7 +99,10 @@ class CalculatorArgs(BaseModel):
 
 class CalculatorTool:
     name = "calculator"
-    description = "Evaluate a basic arithmetic expression using numeric constants and +, -, *, /, //, %, **, and parentheses."
+    description = (
+        "Evaluate arithmetic expressions with numeric constants and +, -, *, /, //, %, **, "
+        "and parentheses."
+    )
     args_schema = CalculatorArgs
     _binary_operators = {
         ast.Add: operator.add,
@@ -142,7 +157,8 @@ class TextAnalyzerTool:
 
     def execute(self, arguments: BaseModel) -> dict[str, Any]:
         text = TextAnalyzerArgs.model_validate(arguments).text
-        sentences = [segment for segment in (part.strip() for part in text.replace("!", ".").replace("?", ".").split(".")) if segment]
+        parts = text.replace("!", ".").replace("?", ".").split(".")
+        sentences = [segment for segment in (part.strip() for part in parts) if segment]
         return {"characters": len(text), "words": len(text.split()), "sentences": len(sentences)}
 
 
@@ -179,7 +195,10 @@ class RiskAssessmentArgs(BaseModel):
 
 class RiskAssessmentTool:
     name = "risk_assessment"
-    description = "Assign a deterministic preliminary severity from risk wording; it is a triage aid, not a business judgment."
+    description = (
+        "Assign a preliminary severity from risk wording. This deterministic triage aid is "
+        "not a business judgment."
+    )
     args_schema = RiskAssessmentArgs
     _high_terms = ("security", "legal", "regulatory", "data loss", "fraud", "safety")
     _medium_terms = ("delay", "cost", "capacity", "dependency", "quality", "adoption")

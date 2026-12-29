@@ -8,5 +8,7 @@ Run the suite with:
 uv run pytest
 ```
 
-Milestone 0 includes foundation smoke tests for package metadata and logging configuration. Later milestones will add focused domain and workflow tests.
+The suite covers validated domain and application contracts, planning, sequential and parallel execution, LangGraph task
+fan-out and ReAct routing, provider adapters, deterministic tools, worker delegation, evaluation, and refinement.
+Provider tests use fakes and do not require credentials, a running Ollama service, or network access.
 

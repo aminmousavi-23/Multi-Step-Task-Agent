@@ -153,9 +153,19 @@ class ParallelWorkflow(SequentialWorkflow):
             batch = ready[: self.limits.max_concurrency]
 
             async def run_one(task: Task) -> ExecutionResult:
-                context = {dependency: state.results[dependency] for dependency in task.dependencies}
-                if any(result.status in {ExecutionStatus.FAILED, ExecutionStatus.BLOCKED} for result in context.values()):
-                    return ExecutionResult(task_id=task.id, status=ExecutionStatus.BLOCKED, error="a prerequisite task did not succeed")
+                context = {
+                    dependency: state.results[dependency]
+                    for dependency in task.dependencies
+                }
+                if any(
+                    result.status in {ExecutionStatus.FAILED, ExecutionStatus.BLOCKED}
+                    for result in context.values()
+                ):
+                    return ExecutionResult(
+                        task_id=task.id,
+                        status=ExecutionStatus.BLOCKED,
+                        error="a prerequisite task did not succeed",
+                    )
                 return await self._execute(task, context)
 
             batch_results = await asyncio.gather(*(run_one(task) for task in batch))
