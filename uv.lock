@@ -682,12 +682,12 @@ dependencies = [
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "streamlit" },
-    { name = "streamlit-lottie" },
 ]
 
 [package.optional-dependencies]
 ui = [
     { name = "streamlit" },
+    { name = "streamlit-lottie" },
 ]
 
 [package.dev-dependencies]
@@ -705,7 +705,7 @@ requires-dist = [
     { name = "pydantic-settings", specifier = ">=2.16.4" },
     { name = "streamlit", specifier = ">=1.69.0" },
     { name = "streamlit", marker = "extra == 'ui'", specifier = ">=1.40,<2.0" },
-    { name = "streamlit-lottie", specifier = "==0.0.5" },
+    { name = "streamlit-lottie", marker = "extra == 'ui'", specifier = "==0.0.5" },
 ]
 provides-extras = ["ui"]
 

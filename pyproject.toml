@@ -6,28 +6,30 @@ readme = "README.md"
 requires-python = ">=3.14"
 license = { text = "MIT" }
 authors = [
-  { name = "Multi-Step Task Agent Contributors" }
+    { name = "Multi-Step Task Agent Contributors" }
 ]
 dependencies = [
-  "graphlib>=0.9.5",
-  "langchain-ollama>=1.2.0",
-  "langchain-openai>=1.8.11",
-  "langgraph>=1.0,<2.0",
-  "pydantic>=2.0,<3.0",
-  "pydantic-settings>=2.16.4",
-  "streamlit>=1.69.0",
-  "streamlit-lottie==0.0.5",
+    "graphlib>=0.9.5",
+    "langchain-ollama>=1.2.0",
+    "langchain-openai>=1.8.11",
+    "langgraph>=1.0,<2.0",
+    "pydantic>=2.0,<3.0",
+    "pydantic-settings>=2.16.4",
+    "streamlit>=1.69.0"
 ]
 
 [project.optional-dependencies]
-ui = ["streamlit>=1.40,<2.0"]
+ui = [
+    "streamlit>=1.40,<2.0",
+    "streamlit-lottie==0.0.5"
+]
 
 [project.scripts]
 multi-step-task-agent = "multi_step_task_agent.presentation.cli:main"
 
 [dependency-groups]
 dev = [
-  "pytest>=8.0,<10.0",
+    "pytest>=8.0,<10.0",
 ]
 
 [build-system]
