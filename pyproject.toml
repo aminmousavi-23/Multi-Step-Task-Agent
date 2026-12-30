@@ -16,7 +16,7 @@ dependencies = [
   "pydantic>=2.0,<3.0",
   "pydantic-settings>=2.16.4",
   "streamlit>=1.69.0",
-  "streamlit-lottie",
+  "streamlit-lottie==0.0.5",
 ]
 
 [project.optional-dependencies]
@@ -48,7 +48,4 @@ target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
-
-[tool.uv.sources]
-streamlit-lottie = { path = "vendor/streamlit_lottie-0.0.5-py3-none-any.whl" }
 

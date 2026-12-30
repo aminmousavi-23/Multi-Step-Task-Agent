@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # Multi-Step Task Agent
 
@@ -51,7 +51,6 @@ src/multi_step_task_agent/
     theme.py           Light and dark colors
     board.py           Sample tasks and subtask list
     animations/        Lottie JSON files
-vendor/              Local streamlit-lottie wheel (keep it in Git)
 tests/               Offline test suite
 docs/                Design and operations guides
 ```
@@ -132,7 +131,6 @@ uv lock --check
 | Ollama requests fail | The service is running at `OLLAMA_HOST` and the model is pulled |
 | OpenAI-compatible calls fail | Key, base URL, model name, and tool-calling support |
 | Run ends with `limit_reached` | Raise the model turn or tool call limit |
-| `streamlit-lottie` is not found | The wheel exists in `vendor/` |
 
 ## Documentation
 
